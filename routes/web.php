@@ -11,7 +11,10 @@ Route::get('/', function () {
 //User routes
 Route::post('/register', [UserController::class, 'register']);
 Route::post('/login', [UserController::class, 'login']);
-Route::post('/logout', [UserController::class, 'logout']);
+
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [UserController::class, 'logout']);
+});
 
 //Post routes
 Route::middleware('auth')->group(function () {
